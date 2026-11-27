@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第七課展示｜等兔子來撞樹</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4e8;color:#17372d;font-family:system-ui,"Microsoft JhengHei",sans-serif}main{max-width:1180px;margin:auto;padding:5vh 4vw}a{color:#144c37}header p{font-weight:700;color:#3d6453;font-size:clamp(17px,2vw,25px);margin:0 0 9px}h1{font-size:clamp(36px,6vw,86px);margin:0 0 24px;line-height:1.14}h2{font-size:clamp(28px,4vw,55px);line-height:1.25;margin:16px 0}button,select,.start{font:inherit;font-weight:bold;border:2px solid #285541;border-radius:12px;padding:12px 16px;background:#fff;color:#17372d}button,.start{cursor:pointer}button:disabled{opacity:.45}.start{display:inline-block;text-decoration:none}button:focus,select:focus,a:focus{outline:3px solid #b65717;outline-offset:3px}.hero,#card{background:#fffdf5;border:2px solid #d8dfc7;border-radius:22px;padding:clamp(18px,4vw,48px);margin:18px 0}.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:clamp(16px,2vw,24px)}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;padding:0;list-style:none}.choices li{background:#e5f1e2;padding:18px;border-radius:12px;font-size:clamp(24px,3vw,43px);font-weight:700}.answer{font-size:clamp(24px,3vw,40px);font-weight:800;color:#144c37;background:#ffe5a3;padding:12px;border-radius:12px}.art{font-size:clamp(44px,9vw,116px);text-align:center} [hidden]{display:none!important}footer{margin-top:26px}select{max-width:100%}
+</style></head><body><main><header><p>國語二上・第七課</p><h1>等兔子來撞樹</h1></header>
+<div class="bar"><label for="activity">選擇活動</label><select id="activity"></select><span id="progress"></span></div>
+<section id="card" aria-label="題目" aria-live="polite">
+<div id="art" class="art" hidden></div><h2 id="question"></h2><ol id="choices" class="choices"></ol>
+<p class="answer" id="answer" hidden></p></section>
+<div class="bar"><button id="prev">上一題</button><button id="reveal">顯示答案</button><button id="next">下一題</button></div>
+<noscript>請啟用瀏覽器的 JavaScript，即可切換題目與答案。</noscript>
+<footer><a href="./index.html">回第七課首頁</a></footer>
+<script>
+var activities = [
+["相似字配對",[
+["「幸」和哪個字的字形相近？","辛|風|等","辛"],
+["「夫」和哪個字的字形相近？","木|兔|天","天"]]],
+["相似字選字",[
+["這件事讓我覺得很（　）運。","辛|幸|羊","幸"],
+["過馬路時，要看清楚（　）口的號誌。","格|各|路","路"]]],
+["部首・找一找",[
+["「守」的部首是什麼？","宀|寸|木","宀（寶蓋頭）"],
+["「撞」的部首是什麼？","立|手（扌）|里","手（扌）"]]],
+["部首・找同伴",[
+["哪一個字和「守」同部首？","村|好|家","家"],
+["哪一個字和「搖」同部首？","撞|晚|趕","撞"]]],
+["部首・分一分",[
+["哪一組都是手部的字？","夜、晚|撞、搖|守、趕","撞、搖"],
+["哪一個字和其他兩個的部首不同？","家|撞|守","撞。家、守都是宀部。"]]],
+["句子詞語排序",[
+["請把三個短語排成一句通順的話。","忙著除草。|在田裡|農夫","農夫在田裡忙著除草。"],
+["請把三個短語排成一句通順的話。","等到冬天。|農夫從夏天|就這樣一直","農夫從夏天就這樣一直等到冬天。"]]],
+["看圖作答",[
+["圖中的兔子快要撞到什麼？","石頭|大樹|房子","大樹","🐇 → 🌳"],
+["圖中的景象比較像白天還是夜晚？","白天|夜晚","夜晚","🌙　⭐　🌳"]]],
+["生字解釋",[
+["「兔子撞上大樹」的「撞」是什麼意思？","碰上|等待|搖動","碰上"],
+["「農夫一直守在樹旁」的「守」是什麼意思？","跑得很快|留在那裡|回家睡覺","留在那裡"]]],
+["圈詞意義",[
+["「趕路」是什麼意思？","加快腳步往目的地走|坐在路邊休息|找人問路","加快腳步往目的地走"],
+["「北風」是指什麼？","從海面吹來的風|從北方吹來的風|晚上才有的風","從北方吹來的風"]]],
+["圈詞應用",[
+["快要遲到了，我們得加快腳步（　）。","夜晚|耕田|趕路","趕路"],
+["難得遇到想看的蝴蝶，我覺得很（　）。","幸運|以後|北風","幸運"]]],
+["聽音辨詞",[
+["請老師念出本題的詞語，同學找出聽到的詞。","趕路|看路|開路","趕路"],
+["請老師念出本題的詞語，同學找出聽到的詞。","幸運|幸福|辛苦","幸運"]]],
+["造詞挑戰",[
+["哪一個字可以接在「農」後面組成詞？","燈|夫|晚","夫 → 農夫"],
+["哪一個字可以接在「夜」後面組成詞？","晚|幸|趕","晚 → 夜晚"]]],
+["造詞到造句",[
+["哪一句正確使用了「等到」？","我等到一枝鉛筆寫字。|夜晚等到天空很黑。|我從下午等到傍晚。","我從下午等到傍晚。"],
+["用「從……到……」造句，哪一句通順？","我從教室走到操場。|我從書包到一本書。|我從到早上教室。","我從教室走到操場。"]]],
+["字音挑戰",[
+["「耕田」的「耕」怎麼念？","ㄍㄥ|ㄍㄣ|ㄍㄥˋ","ㄍㄥ"],
+["「等兔子」的「等」怎麼念？","ㄉㄥ|ㄉㄥˋ|ㄉㄥˇ","ㄉㄥˇ"]]]
+];
+var category = 0;
+var number = 0;
+function get(id){return document.getElementById(id);}
+var menu = get("activity");
+activities.forEach(function(activity){
+  var option = document.createElement("option");
+  option.textContent = activity[0];
+  menu.appendChild(option);
+});
+function render(){
+  var questions = activities[category][1];
+  var question = questions[number];
+  get("progress").textContent = "第 " + (number + 1) + " / " + questions.length + " 題";
+  get("question").textContent = question[0];
+  get("art").textContent = question[3] || "";
+  get("art").hidden = !question[3];
+  get("choices").textContent = "";
+  question[1].split("|").forEach(function(choice,index){
+    var item = document.createElement("li");
+    item.textContent = (index + 1) + "．" + choice;
+    get("choices").appendChild(item);
+  });
+  get("answer").textContent = "答案　" + question[2];
+  get("answer").hidden = true;
+  get("reveal").textContent = "顯示答案";
+  get("reveal").setAttribute("aria-expanded","false");
+  get("prev").disabled = number === 0;
+  get("next").disabled = number + 1 >= questions.length;
+}
+menu.onchange = function(){category = menu.selectedIndex;number = 0;render();};
+get("prev").onclick = function(){number--;render();};
+get("next").onclick = function(){number++;render();};
+get("reveal").setAttribute("aria-controls","answer");
+get("reveal").onclick = function(){
+  var answer = get("answer");
+  answer.hidden = !answer.hidden;
+  this.textContent = answer.hidden ? "顯示答案" : "隱藏答案";
+  this.setAttribute("aria-expanded",String(!answer.hidden));
+};
+render();
+</script></main></body></html>
